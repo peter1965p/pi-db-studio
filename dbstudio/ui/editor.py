@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import re
 
-from PySide6.QtCore import QRegularExpression, QStringListModel, Qt, Signal
-from PySide6.QtGui import QColor, QFont, QSyntaxHighlighter, QTextCharFormat, QTextCursor
-from PySide6.QtWidgets import QCompleter, QPlainTextEdit
+from PySide6.QtCore import QRect, QRegularExpression, QSize, QStringListModel, Qt, Signal
+from PySide6.QtGui import QColor, QFont, QPainter, QSyntaxHighlighter, QTextCharFormat, QTextCursor
+from PySide6.QtWidgets import QCompleter, QPlainTextEdit, QWidget
 
 from . import theme
 
@@ -66,6 +66,20 @@ class SqlHervorhebung(QSyntaxHighlighter):
             start = text.find("/*", ende + 2)
 
 
+class Zeilennummern(QWidget):
+    """Randspalte links im Editor; gezeichnet wird in SqlEditor.zeichne_nummern."""
+
+    def __init__(self, editor: "SqlEditor"):
+        super().__init__(editor)
+        self.editor = editor
+
+    def sizeHint(self):
+        return QSize(self.editor.nummern_breite(), 0)
+
+    def paintEvent(self, ereignis):
+        self.editor.zeichne_nummern(ereignis)
+
+
 class SqlEditor(QPlainTextEdit):
     ausfuehren = Signal()
 
@@ -84,6 +98,57 @@ class SqlEditor(QPlainTextEdit):
         self.completer.setFilterMode(Qt.MatchStartsWith)
         self.completer.activated.connect(self._einsetzen)
         self.setze_namen([], {})
+        self.nummern = Zeilennummern(self)
+        self.blockCountChanged.connect(self._rand_anpassen)
+        self.updateRequest.connect(self._nummern_nachziehen)
+        self.cursorPositionChanged.connect(self.nummern.update)
+        self._rand_anpassen()
+
+    # ---- Zeilennummern
+    def nummern_breite(self) -> int:
+        stellen = max(2, len(str(self.blockCount())))
+        return 18 + self.fontMetrics().horizontalAdvance("9") * stellen
+
+    def _rand_anpassen(self, *_):
+        self.setViewportMargins(self.nummern_breite(), 0, 0, 0)
+        self._nummern_setzen()
+
+    def _nummern_setzen(self):
+        r = self.contentsRect()
+        self.nummern.setGeometry(QRect(r.left(), r.top(), self.nummern_breite(), self.viewport().height()))
+
+    def _nummern_nachziehen(self, bereich, dy):
+        if dy:
+            self.nummern.scroll(0, dy)
+        else:
+            self.nummern.update(0, bereich.y(), self.nummern.width(), bereich.height())
+
+    def zeichne_nummern(self, ereignis):
+        t = theme.AKTUELL
+        maler = QPainter(self.nummern)
+        breite = self.nummern.width()
+        maler.fillRect(ereignis.rect(), QColor(t["code"]))
+        maler.fillRect(breite - 1, ereignis.rect().top(), 1, ereignis.rect().height(), QColor(t["rand"]))
+        maler.setFont(self.font())
+        block = self.firstVisibleBlock()
+        oben = round(self.blockBoundingGeometry(block).translated(self.contentOffset()).top())
+        aktuell = self.textCursor().blockNumber()
+        while block.isValid() and oben <= ereignis.rect().bottom():
+            hoehe = round(self.blockBoundingRect(block).height())
+            if block.isVisible() and oben + hoehe >= ereignis.rect().top():
+                maler.setPen(QColor(t["akzent" if block.blockNumber() == aktuell else "s_kommentar"]))
+                maler.drawText(0, oben, breite - 9, self.fontMetrics().height(), Qt.AlignRight, str(block.blockNumber() + 1))
+            block = block.next()
+            oben += hoehe
+
+    def resizeEvent(self, ereignis):
+        super().resizeEvent(ereignis)
+        self._nummern_setzen()
+
+    def changeEvent(self, ereignis):
+        super().changeEvent(ereignis)
+        if hasattr(self, "nummern") and ereignis.type() in (ereignis.Type.FontChange, ereignis.Type.StyleChange):
+            self._rand_anpassen()
 
     def setze_namen(self, tabellen: list[str], spalten: dict[str, list[str]]):
         self.tabellen, self.spalten_je = tabellen, spalten

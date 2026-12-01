@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.2 – 2026-12-01
+
+- **SQL-Editor mit Zeilennummern:** Randspalte im Editor-Look, aktuelle Zeile orange, wächst bei langen Skripten mit.
+
 ## 0.5.1 – 2026-11-25
 
 - **KI einrichten:** Ist noch kein KI-Anbieter gewählt, fragt DB Studio bei der ersten KI-Nutzung (SQL-Assistent und

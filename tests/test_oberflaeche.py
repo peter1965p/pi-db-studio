@@ -225,3 +225,18 @@ def test_passwort_von_verbindung_mit_gleichem_server_und_benutzer(qtbot, monkeyp
     assert d.passwort() == "geheim-123"
     d._speichern()
     assert ablage[("db-studio", verbindungen.schluessel(d.ergebnis))] == "geheim-123"     # eigene Kopie
+
+
+def test_editor_zeigt_zeilennummern(qtbot):
+    from dbstudio.ui.editor import SqlEditor
+
+    ed = SqlEditor()
+    qtbot.addWidget(ed)
+    ed.resize(500, 300)
+    ed.show()
+    schmal = ed.nummern_breite()
+    assert ed.viewportMargins().left() == schmal and ed.nummern.width() == schmal
+    ed.setPlainText("\n".join(["select 1;"] * 1200))
+    assert ed.nummern_breite() > schmal and ed.viewportMargins().left() == ed.nummern_breite()
+    ed.verticalScrollBar().setValue(600)
+    assert not ed.nummern.grab().isNull()
