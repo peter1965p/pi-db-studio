@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.1 – 2026-12-01
+
+- Der neue Name wurde in der Seitenleiste abgeschnitten: jetzt zweizeilig. Neue Bilder in der Anleitung.
+
 ## 0.6.0 – 2026-12-01
 
 - **Neuer Name: Visual Death DB Studio** (vorher Pi DB Studio). Verbindungen, Kennwörter und Einstellungen bleiben

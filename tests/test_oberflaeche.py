@@ -240,3 +240,16 @@ def test_editor_zeigt_zeilennummern(qtbot):
     assert ed.nummern_breite() > schmal and ed.viewportMargins().left() == ed.nummern_breite()
     ed.verticalScrollBar().setValue(600)
     assert not ed.nummern.grab().isNull()
+
+
+def test_name_in_der_seitenleiste_wird_nicht_abgeschnitten(qtbot):
+    from PySide6.QtWidgets import QLabel
+
+    from dbstudio.ui.fenster import Hauptfenster
+
+    f = Hauptfenster()
+    qtbot.addWidget(f)
+    f.show()
+    qtbot.wait(50)
+    marke = f.findChild(QLabel, "marke")
+    assert marke.text() == "Visual Death\nDB Studio" and marke.width() >= marke.sizeHint().width()

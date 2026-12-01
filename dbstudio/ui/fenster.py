@@ -76,7 +76,7 @@ class Hauptfenster(QMainWindow):
         kopf.addWidget(logo)
         namen = QVBoxLayout()
         namen.setSpacing(0)
-        t = label("Visual Death DB Studio", "titel")
+        t = label("Visual Death\nDB Studio", "marke")
         namen.addWidget(t)
         namen.addWidget(label("Päffgen IT · Daten mit KI", "sidebarUnter"))
         kopf.addLayout(namen)
