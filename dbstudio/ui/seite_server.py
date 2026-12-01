@@ -1,4 +1,4 @@
-"""Server: Administration wie in der MySQL Workbench, im Look von Pi DB Studio.
+"""Server: Administration wie in der MySQL Workbench, im Look von Visual Death DB Studio.
 
 Status · Client-Verbindungen · Benutzer und Rechte · Variablen · Sicherung – für PostgreSQL und MySQL/MariaDB.
 """
@@ -197,7 +197,7 @@ class ServerSeite(QWidget):
         if pid is None:
             return
         if pid in getattr(self, "_eigene", set()):
-            return meldung(self, "Verbindungen", "Das ist die Verbindung von Pi DB Studio selbst.", True)
+            return meldung(self, "Verbindungen", "Das ist die Verbindung von Visual Death DB Studio selbst.", True)
         if art == "trennen" and not rueckfrage(self, "Verbindung trennen", f"Verbindung {pid} trennen? Offene Transaktionen werden zurückgenommen.", "Trennen"):
             return
         f = server.abfrage_abbrechen if art == "abbrechen" else server.verbindung_trennen

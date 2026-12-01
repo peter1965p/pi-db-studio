@@ -25,7 +25,7 @@ NAV = [("ARBEIT", None), ("Verbindungen", "verbindungen"), ("Datenbank", "explor
 class Hauptfenster(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("Pi DB Studio")
+        self.setWindowTitle("Visual Death DB Studio")
         self.setWindowIcon(QIcon(str(theme.ICON)))
         self.resize(1440, 880)
         self.t: treiber.Treiber | None = None
@@ -76,7 +76,7 @@ class Hauptfenster(QMainWindow):
         kopf.addWidget(logo)
         namen = QVBoxLayout()
         namen.setSpacing(0)
-        t = label("Pi DB Studio", "titel")
+        t = label("Visual Death DB Studio", "titel")
         namen.addWidget(t)
         namen.addWidget(label("Päffgen IT · Daten mit KI", "sidebarUnter"))
         kopf.addLayout(namen)

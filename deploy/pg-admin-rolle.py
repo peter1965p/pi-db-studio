@@ -1,11 +1,11 @@
-"""Legt auf dem PostgreSQL-Server (CT 103) die Admin-Rolle für Pi DB Studio an und trägt die Verbindung ein.
+"""Legt auf dem PostgreSQL-Server (CT 103) die Admin-Rolle für Visual Death DB Studio an und trägt die Verbindung ein.
 
 Aufruf (auf dem PC, als Peter):  ~/Dev/db-studio/venv/bin/python ~/Dev/db-studio/deploy/pg-admin-rolle.py [rolle]
 
 - Rolle (Standard „peter“) mit LOGIN und SUPERUSER; Zugang bleibt wie alle anderen: nur LAN, nur TLS (hostssl), scram.
 - Das Passwort wird verdeckt abgefragt (leer lassen: zufällig erzeugen), per SSH-stdin gesetzt und im Schlüsselbund
   abgelegt – nie ausgegeben. Im eigenen Terminal starten, nicht über die Claude-Sitzung.
-- In Pi DB Studio erscheint die Verbindung „PostgreSQL-Server (Admin)“ (rot markiert, Datenbank postgres).
+- In Visual Death DB Studio erscheint die Verbindung „PostgreSQL-Server (Admin)“ (rot markiert, Datenbank postgres).
 """
 import getpass
 import secrets
@@ -42,4 +42,4 @@ if not v:
     verbindungen.speichern(liste)
 verbindungen.setze_passwort(v, pw)
 print(f"Rolle {rolle} angelegt, Verbindung „{v['name']}“ eingetragen, Passwort im Schlüsselbund: {bool(verbindungen.passwort(v))}")
-print("Pi DB Studio neu starten, dann erscheint die Karte unter Verbindungen.")
+print("Visual Death DB Studio neu starten, dann erscheint die Karte unter Verbindungen.")

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0 – 2026-12-01
+
+- **Neuer Name: Visual Death DB Studio** (vorher Pi DB Studio). Verbindungen, Kennwörter und Einstellungen bleiben
+  unverändert. Die Download-Dateien heißen jetzt `VisualDeathDBStudio-…`; der Windows-Installer räumt die alten
+  Verknüpfungen weg.
+
 ## 0.5.2 – 2026-12-01
 
 - **SQL-Editor mit Zeilennummern:** Randspalte im Editor-Look, aktuelle Zeile orange, wächst bei langen Skripten mit.

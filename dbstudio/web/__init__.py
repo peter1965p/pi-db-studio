@@ -1,1 +1,1 @@
-"""Web-Oberfläche von Pi DB Studio."""
+"""Web-Oberfläche von Visual Death DB Studio."""

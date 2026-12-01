@@ -1,4 +1,4 @@
-"""Einstieg für die gepackten Versionen (PyInstaller): startet Pi DB Studio wie `python -m dbstudio`."""
+"""Einstieg für die gepackten Versionen (PyInstaller): startet Visual Death DB Studio wie `python -m dbstudio`."""
 import sys
 
 from dbstudio.__main__ import main

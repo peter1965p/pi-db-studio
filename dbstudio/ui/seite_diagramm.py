@@ -1452,7 +1452,7 @@ class DiagrammSeite(QWidget):
             g.setFileName(pfad)
             g.setSize(rahmen.size().toSize())
             g.setViewBox(QRectF(0, 0, rahmen.width(), rahmen.height()))
-            g.setTitle("Pi DB Studio – Diagramm")
+            g.setTitle("Visual Death DB Studio – Diagramm")
             p = QPainter(g)
             p.fillRect(QRectF(0, 0, rahmen.width(), rahmen.height()), _farbe("bg"))
             self.szene.clearSelection()

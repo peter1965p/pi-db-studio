@@ -1,4 +1,4 @@
 #!/bin/sh
-# Start der AppImage: das PyInstaller-Paket liegt unter usr/lib/PiDBStudio
+# Start der AppImage: das PyInstaller-Paket liegt unter usr/lib/VisualDeathDBStudio
 HIER="$(dirname "$(readlink -f "$0")")"
-exec "$HIER/usr/lib/PiDBStudio/PiDBStudio" "$@"
+exec "$HIER/usr/lib/VisualDeathDBStudio/VisualDeathDBStudio" "$@"

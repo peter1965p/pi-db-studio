@@ -1,5 +1,5 @@
 [Unit]
-Description=Pi DB Studio – Web-Oberfläche
+Description=Visual Death DB Studio – Web-Oberfläche
 After=network-online.target
 Wants=network-online.target
 

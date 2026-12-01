@@ -43,7 +43,7 @@ def selbsttest() -> int:
         assert not fehlt, f"{art}: {fehlt}"
     fenster.close()
     app.quit()
-    print(f"Pi DB Studio {__version__}: Selbsttest bestanden")
+    print(f"Visual Death DB Studio {__version__}: Selbsttest bestanden")
     return 0
 
 
@@ -53,12 +53,12 @@ def main() -> int:
     args = argumente(sys.argv[1:])
     if args.version:
         from . import __version__
-        print(f"Pi DB Studio {__version__}")
+        print(f"Visual Death DB Studio {__version__}")
         return 0
     if args.selbsttest:
         return selbsttest()
     app = QApplication(sys.argv)
-    app.setApplicationName("Pi DB Studio")
+    app.setApplicationName("Visual Death DB Studio")
     app.setOrganizationName("Päffgen IT")
     app.setDesktopFileName("db-studio")
     from PySide6.QtGui import QIcon

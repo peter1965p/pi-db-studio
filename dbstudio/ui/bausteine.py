@@ -134,7 +134,7 @@ class KiWahlDialog(QDialog):
         self.setWindowTitle("KI einrichten")
         self.setMinimumWidth(520)
         v = QVBoxLayout(self)
-        v.addWidget(label("Wie möchtest du die KI in Pi DB Studio nutzen?", "karteTitel"))
+        v.addWidget(label("Wie möchtest du die KI in Visual Death DB Studio nutzen?", "karteTitel"))
         v.addWidget(label("Gesendet werden nur das Schema bzw. deine Beschreibung, Datenzeilen nur auf ausdrücklichen Wunsch. "
                           "Ändern lässt sich das jederzeit unter Einstellungen → KI.", "gedimmt", True))
         self.gruppe = QButtonGroup(self)

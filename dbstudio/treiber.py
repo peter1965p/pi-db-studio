@@ -533,7 +533,7 @@ class PostgreSQL(Treiber):
             self.conn = psycopg.connect(
                 host=cfg.get("host") or "localhost", port=int(cfg.get("port") or 5432), dbname=cfg.get("datenbank") or None,
                 user=cfg.get("benutzer") or None, password=passwort or None, sslmode=cfg.get("sslmode") or "prefer",
-                connect_timeout=10, autocommit=True, application_name="Pi DB Studio")
+                connect_timeout=10, autocommit=True, application_name="Visual Death DB Studio")
         except Exception as e:
             raise DBFehler(self.fehlertext(e)) from e
         return self

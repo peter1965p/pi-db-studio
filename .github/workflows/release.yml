@@ -1,5 +1,5 @@
 # Dateinamen ohne Version: So zeigen die Download-Links im README (releases/latest/download/…) immer auf die neueste.
-# Baut Pi DB Studio für Linux (AppImage, tar.gz) und Windows (Setup.exe, ZIP), sobald ein Tag v* gepusht wird,
+# Baut Visual Death DB Studio für Linux (AppImage, tar.gz) und Windows (Setup.exe, ZIP), sobald ein Tag v* gepusht wird,
 # prüft jedes Paket mit --selbsttest und hängt die Dateien an das GitHub-Release.
 name: Release
 
@@ -27,23 +27,23 @@ jobs:
         continue-on-error: true
         run: QT_QPA_PLATFORM=offscreen python -m pytest -q -p no:cacheprovider -k "not postgres and not mysql and not mssql"
       - name: Paket bauen
-        run: pyinstaller packaging/pi-db-studio.spec --noconfirm
+        run: pyinstaller packaging/visual-death-db-studio.spec --noconfirm
       - name: Selbsttest des Pakets
-        run: QT_QPA_PLATFORM=offscreen dist/PiDBStudio/PiDBStudio --selbsttest
+        run: QT_QPA_PLATFORM=offscreen dist/VisualDeathDBStudio/VisualDeathDBStudio --selbsttest
       - name: AppImage und tar.gz
         run: |
           VERSION=$(python -c "import dbstudio; print(dbstudio.__version__)")
           mkdir -p AppDir/usr/lib AppDir/usr/share/icons/hicolor/256x256/apps
-          cp -r dist/PiDBStudio AppDir/usr/lib/
+          cp -r dist/VisualDeathDBStudio AppDir/usr/lib/
           cp packaging/appimage/AppRun AppDir/ && chmod +x AppDir/AppRun
-          cp packaging/appimage/pi-db-studio.desktop AppDir/
-          cp dbstudio/icon.png AppDir/pi-db-studio.png
-          cp dbstudio/icon.png AppDir/usr/share/icons/hicolor/256x256/apps/pi-db-studio.png
+          cp packaging/appimage/visual-death-db-studio.desktop AppDir/
+          cp dbstudio/icon.png AppDir/visual-death-db-studio.png
+          cp dbstudio/icon.png AppDir/usr/share/icons/hicolor/256x256/apps/visual-death-db-studio.png
           wget -q https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage -O appimagetool
           chmod +x appimagetool
-          ARCH=x86_64 ./appimagetool --appimage-extract-and-run AppDir "dist/PiDBStudio-Linux-x86_64.AppImage"
-          tar -C dist -czf "dist/PiDBStudio-Linux-x86_64.tar.gz" PiDBStudio
-          ( cd dist && sha256sum PiDBStudio-*.AppImage PiDBStudio-*.tar.gz > SHA256SUMS-Linux.txt )
+          ARCH=x86_64 ./appimagetool --appimage-extract-and-run AppDir "dist/VisualDeathDBStudio-Linux-x86_64.AppImage"
+          tar -C dist -czf "dist/VisualDeathDBStudio-Linux-x86_64.tar.gz" VisualDeathDBStudio
+          ( cd dist && sha256sum VisualDeathDBStudio-*.AppImage VisualDeathDBStudio-*.tar.gz > SHA256SUMS-Linux.txt )
       - uses: actions/upload-artifact@v4
         with:
           name: linux
@@ -67,21 +67,21 @@ jobs:
           QT_QPA_PLATFORM: offscreen
         run: python -m pytest -q -p no:cacheprovider -k "not postgres and not mysql and not mssql"
       - name: Paket bauen
-        run: pyinstaller packaging/pi-db-studio.spec --noconfirm
+        run: pyinstaller packaging/visual-death-db-studio.spec --noconfirm
       - name: Selbsttest des Pakets
         env:
           QT_QPA_PLATFORM: offscreen
         shell: pwsh
         run: |
-          $p = Start-Process -FilePath dist\PiDBStudio\PiDBStudio.exe -ArgumentList "--selbsttest" -Wait -PassThru -NoNewWindow
+          $p = Start-Process -FilePath dist\VisualDeathDBStudio\VisualDeathDBStudio.exe -ArgumentList "--selbsttest" -Wait -PassThru -NoNewWindow
           if ($p.ExitCode -ne 0) { throw "Selbsttest fehlgeschlagen ($($p.ExitCode))" }
       - name: Setup.exe und ZIP
         shell: pwsh
         run: |
           $v = python -c "import dbstudio; print(dbstudio.__version__)"
-          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DVersion=$v" packaging\windows\pi-db-studio.iss
-          Compress-Archive -Path dist\PiDBStudio -DestinationPath "dist\PiDBStudio-Windows-x64-portabel.zip"
-          Get-FileHash dist\PiDBStudio-*.exe, dist\PiDBStudio-*.zip -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } | Out-File -Encoding ascii dist\SHA256SUMS-Windows.txt
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DVersion=$v" packaging\windows\visual-death-db-studio.iss
+          Compress-Archive -Path dist\VisualDeathDBStudio -DestinationPath "dist\VisualDeathDBStudio-Windows-x64-portabel.zip"
+          Get-FileHash dist\VisualDeathDBStudio-*.exe, dist\VisualDeathDBStudio-*.zip -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } | Out-File -Encoding ascii dist\SHA256SUMS-Windows.txt
       - uses: actions/upload-artifact@v4
         with:
           name: windows
@@ -107,5 +107,5 @@ jobs:
           TAG="${GITHUB_REF_NAME}"
           VERSION="${TAG#v}"
           awk -v v="$VERSION" '$0 ~ "^## "v" " {an=1; next} /^## / && an {exit} an' CHANGELOG.md > notizen.md
-          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "Pi DB Studio $VERSION" --notes-file notizen.md
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "Visual Death DB Studio $VERSION" --notes-file notizen.md
           gh release upload "$TAG" pakete/* --clobber

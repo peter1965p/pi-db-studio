@@ -107,7 +107,7 @@ def test_passwort_nie_an_browser(client, speicher, tmp_path):
 
 def test_sicherheitskoepfe(client):
     r = client.get("/")
-    assert r.status_code == 200 and "Pi DB Studio" in r.text
+    assert r.status_code == 200 and "Visual Death DB Studio" in r.text
     assert "default-src 'self'" in r.headers["content-security-policy"]
     assert r.headers["x-frame-options"] == "DENY"
 

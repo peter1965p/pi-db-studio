@@ -1,3 +1,3 @@
-"""Pi DB Studio: schlankes Datenbank-Werkzeug mit KI-Assistent."""
+"""Visual Death DB Studio: schlankes Datenbank-Werkzeug mit KI-Assistent."""
 
-__version__ = "0.5.2"
+__version__ = "0.6.0"

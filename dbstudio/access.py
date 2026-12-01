@@ -32,7 +32,7 @@ class AccessTabelle:
     fehler: str = ""
 
 
-# Access-Spaltentypen (access_parser.utils) → generische Typen von Pi DB Studio
+# Access-Spaltentypen (access_parser.utils) → generische Typen von Visual Death DB Studio
 _TYPEN = {1: "wahrheitswert", 2: "ganzzahl", 3: "ganzzahl", 4: "ganzzahl", 5: "dezimal", 6: "kommazahl", 7: "kommazahl",
           8: "zeitstempel", 9: "binaer", 10: "text", 11: "binaer", 12: "text", 15: "text", 16: "dezimal", 18: "ganzzahl"}
 

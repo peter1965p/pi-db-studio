@@ -1,4 +1,4 @@
-/* Pi DB Studio Web – ER-Diagramm als SVG: Karten, rechtwinklige Linien mit Plaketten (1 / n / 0..1, EF: 1 / *),
+/* Visual Death DB Studio Web – ER-Diagramm als SVG: Karten, rechtwinklige Linien mit Plaketten (1 / n / 0..1, EF: 1 / *),
    Mausrad-Zoom um den Zeiger, Verschieben, Hervorheben, Beziehung per Ziehen, DDL-Vorschau, Export SVG/PNG/C#. */
 "use strict";
 const Diagramm = (() => {

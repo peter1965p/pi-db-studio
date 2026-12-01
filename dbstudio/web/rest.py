@@ -1,4 +1,4 @@
-"""Generische REST-API mit Berechtigungen für Pi DB Studio (Web).
+"""Generische REST-API mit Berechtigungen für Visual Death DB Studio (Web).
 
 Jede Tabelle jeder gespeicherten Verbindung ist unter /rest/v1/{verbindung}/{tabelle} erreichbar, aber nur mit einem
 API-Schlüssel, der dafür eine Regel hat. Anmeldung: `Authorization: Bearer pi_…`.
@@ -397,6 +397,6 @@ def openapi_fuer(sp, schluessel: dict, version: str) -> dict:
                                                                          "schema": {"type": "string"}}]}
         finally:
             t.schliessen()
-    return {"openapi": "3.1.0", "info": {"title": "Pi DB Studio REST", "version": version},
+    return {"openapi": "3.1.0", "info": {"title": "Visual Death DB Studio REST", "version": version},
             "components": {"securitySchemes": {"schluessel": {"type": "http", "scheme": "bearer"}}},
             "security": [{"schluessel": []}], "paths": pfade}

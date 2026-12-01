@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="dbstudio/icon.png" width="96" alt="Pi DB Studio">
+<img src="dbstudio/icon.png" width="96" alt="Visual Death DB Studio">
 
-# Pi DB Studio
+# Visual Death DB Studio
 
 **Ein Datenbank-Studio für alles zwischen der einen Tabelle und dem ganzen Server – mit KI, die fragt, bevor sie etwas tut.**
 
@@ -16,7 +16,7 @@ PostgreSQL · MySQL/MariaDB · SQL Server · SQLite · DuckDB · Microsoft Acces
 
 ![Datenbank](docs/datenbank.png)
 
-[**Herunterladen**](#installation) · [Funktionen](#was-pi-db-studio-kann) · [KI](#ki--deine-wahl-dein-schema-deine-daten) · [Sicherheit](#sicherheit) · [Aus dem Quellcode](#aus-dem-quellcode) · [Web-Oberfläche](#web-oberfläche-und-rest-api)
+[**Herunterladen**](#installation) · [Funktionen](#was-visual-death-db-studio-kann) · [KI](#ki--deine-wahl-dein-schema-deine-daten) · [Sicherheit](#sicherheit) · [Aus dem Quellcode](#aus-dem-quellcode) · [Web-Oberfläche](#web-oberfläche-und-rest-api)
 
 </div>
 
@@ -30,13 +30,13 @@ PostgreSQL · MySQL/MariaDB · SQL Server · SQLite · DuckDB · Microsoft Acces
 <img src="docs/img/tux.svg" alt="Tux, der Linux-Pinguin" height="88"><br>
 <b>Linux</b><br>
 <sub>Ubuntu · Debian · Fedora · Arch · openSUSE · Mint …</sub><br><br>
-<a href="https://github.com/peter1965p/pi-db-studio/releases/latest/download/PiDBStudio-Linux-x86_64.AppImage"><img src="https://img.shields.io/badge/AppImage-herunterladen-f5a623?style=for-the-badge" alt="AppImage herunterladen"></a>
+<a href="https://github.com/peter1965p/pi-db-studio/releases/latest/download/VisualDeathDBStudio-Linux-x86_64.AppImage"><img src="https://img.shields.io/badge/AppImage-herunterladen-f5a623?style=for-the-badge" alt="AppImage herunterladen"></a>
 </td>
 <td align="center" width="260">
 <img src="docs/img/fenster.svg" alt="Fenster mit Gardinen" height="88"><br>
 <b>Windows</b><br>
 <sub>Windows 10 und 11</sub><br><br>
-<a href="https://github.com/peter1965p/pi-db-studio/releases/latest/download/PiDBStudio-Windows-Setup.exe"><img src="https://img.shields.io/badge/Setup.exe-herunterladen-4c8dff?style=for-the-badge" alt="Setup.exe herunterladen"></a>
+<a href="https://github.com/peter1965p/pi-db-studio/releases/latest/download/VisualDeathDBStudio-Windows-Setup.exe"><img src="https://img.shields.io/badge/Setup.exe-herunterladen-4c8dff?style=for-the-badge" alt="Setup.exe herunterladen"></a>
 </td>
 </tr>
 </table>
@@ -45,10 +45,10 @@ Python muss nicht installiert sein. Alle Dateien jeder Version: **[Releases](htt
 
 | System | Datei | So geht's |
 |---|---|---|
-| **Windows 10/11** | [`PiDBStudio-Windows-Setup.exe`](https://github.com/peter1965p/pi-db-studio/releases/latest/download/PiDBStudio-Windows-Setup.exe) | Installer mit Startmenü-Eintrag, auf Wunsch ohne Admin-Rechte |
-| Windows portabel | [`PiDBStudio-Windows-x64-portabel.zip`](https://github.com/peter1965p/pi-db-studio/releases/latest/download/PiDBStudio-Windows-x64-portabel.zip) | entpacken, `PiDBStudio.exe` starten – z. B. vom USB-Stick |
-| **Linux** (Ubuntu, Debian, Fedora, Arch, openSUSE, Mint …) | [`PiDBStudio-Linux-x86_64.AppImage`](https://github.com/peter1965p/pi-db-studio/releases/latest/download/PiDBStudio-Linux-x86_64.AppImage) | `chmod +x PiDBStudio-*.AppImage && ./PiDBStudio-*.AppImage` |
-| Linux zum Entpacken | [`PiDBStudio-Linux-x86_64.tar.gz`](https://github.com/peter1965p/pi-db-studio/releases/latest/download/PiDBStudio-Linux-x86_64.tar.gz) | entpacken, `PiDBStudio/PiDBStudio` starten |
+| **Windows 10/11** | [`VisualDeathDBStudio-Windows-Setup.exe`](https://github.com/peter1965p/pi-db-studio/releases/latest/download/VisualDeathDBStudio-Windows-Setup.exe) | Installer mit Startmenü-Eintrag, auf Wunsch ohne Admin-Rechte |
+| Windows portabel | [`VisualDeathDBStudio-Windows-x64-portabel.zip`](https://github.com/peter1965p/pi-db-studio/releases/latest/download/VisualDeathDBStudio-Windows-x64-portabel.zip) | entpacken, `VisualDeathDBStudio.exe` starten – z. B. vom USB-Stick |
+| **Linux** (Ubuntu, Debian, Fedora, Arch, openSUSE, Mint …) | [`VisualDeathDBStudio-Linux-x86_64.AppImage`](https://github.com/peter1965p/pi-db-studio/releases/latest/download/VisualDeathDBStudio-Linux-x86_64.AppImage) | `chmod +x VisualDeathDBStudio-*.AppImage && ./VisualDeathDBStudio-*.AppImage` |
+| Linux zum Entpacken | [`VisualDeathDBStudio-Linux-x86_64.tar.gz`](https://github.com/peter1965p/pi-db-studio/releases/latest/download/VisualDeathDBStudio-Linux-x86_64.tar.gz) | entpacken, `VisualDeathDBStudio/VisualDeathDBStudio` starten |
 
 Prüfsummen liegen als `SHA256SUMS-*.txt` daneben. Jedes Paket wird beim Bauen automatisch mit einem Selbsttest gestartet (Treiber, Oberfläche, Vorlagen) – erst dann kommt es ins Release.
 
@@ -58,7 +58,7 @@ Prüfsummen liegen als `SHA256SUMS-*.txt` daneben. Jedes Paket wird beim Bauen a
 
 ---
 
-## Was Pi DB Studio kann
+## Was Visual Death DB Studio kann
 
 ### Verbindungen, Baum und Daten
 
@@ -79,7 +79,7 @@ Tabs, Hervorhebung, Autovervollständigung (`tabelle.` → Spalten), Strg+Enter,
 
 ![Diagramm](docs/diagramm.png)
 
-Krähenfuß-Notation, Zoom, automatische Anordnung, Stil wie EF Core. Tabellen, Spalten und Beziehungen **per Ziehen** anlegen – immer erst als DDL-Vorschau im passenden Dialekt. Vor jeder Schlüssel- oder Beziehungsänderung zeigt Pi DB Studio, **welche Datensätze ihren Bezugspunkt verlieren würden** – auch bei Beziehungen ohne Constraint. „Beziehungen vorschlagen“ findet fehlende Fremdschlüssel per Namensregel und KI.
+Krähenfuß-Notation, Zoom, automatische Anordnung, Stil wie EF Core. Tabellen, Spalten und Beziehungen **per Ziehen** anlegen – immer erst als DDL-Vorschau im passenden Dialekt. Vor jeder Schlüssel- oder Beziehungsänderung zeigt Visual Death DB Studio, **welche Datensätze ihren Bezugspunkt verlieren würden** – auch bei Beziehungen ohne Constraint. „Beziehungen vorschlagen“ findet fehlende Fremdschlüssel per Namensregel und KI.
 
 ### Neue Datenbanken aus Vorlagen – oder aus deinen Worten
 
@@ -118,7 +118,7 @@ Angelehnt an die Administration der MySQL Workbench, für PostgreSQL und MySQL/M
 
 Text → SQL, Abfrage erklären, optimieren (mit EXPLAIN-Plan), Fehler erklären, Beziehungen vorschlagen, Datenbanken entwerfen.
 
-Beim ersten Mal fragt Pi DB Studio, **wie** du die KI nutzen willst – es wird nie still entschieden:
+Beim ersten Mal fragt Visual Death DB Studio, **wie** du die KI nutzen willst – es wird nie still entschieden:
 
 | Weg | Was nötig ist |
 |---|---|
@@ -151,9 +151,9 @@ venv/bin/python -m dbstudio
 
 Unter Windows: `py -m venv venv`, `venv\Scripts\pip install -r requirements.txt`, `venv\Scripts\python -m dbstudio`.
 
-Nützlich: `python -m dbstudio --version`, `--selbsttest` (lädt alles ohne Fenster), `--verbindung '{"art": "sqlite", "datei": "…"}' --tabelle Kunden` (direkt verbinden – so öffnet [Visual Death Studio](https://github.com/peter1965p/visual-death-studio) Datenbanken in Pi DB Studio).
+Nützlich: `python -m dbstudio --version`, `--selbsttest` (lädt alles ohne Fenster), `--verbindung '{"art": "sqlite", "datei": "…"}' --tabelle Kunden` (direkt verbinden – so öffnet [Visual Death Studio](https://github.com/peter1965p/visual-death-studio) Datenbanken in Visual Death DB Studio).
 
-Pakete selbst bauen: `pip install pyinstaller && pyinstaller packaging/pi-db-studio.spec` → `dist/PiDBStudio/`. Die Releases baut `.github/workflows/release.yml` bei jedem Tag `v*` für Linux und Windows.
+Pakete selbst bauen: `pip install pyinstaller && pyinstaller packaging/visual-death-db-studio.spec` → `dist/VisualDeathDBStudio/`. Die Releases baut `.github/workflows/release.yml` bei jedem Tag `v*` für Linux und Windows.
 
 ---
 

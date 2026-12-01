@@ -1,4 +1,4 @@
-/* Pi DB Studio Web – Oberfläche (ohne Build, ohne Fremd-Framework). */
+/* Visual Death DB Studio Web – Oberfläche (ohne Build, ohne Fremd-Framework). */
 "use strict";
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];

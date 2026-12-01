@@ -1,5 +1,5 @@
 #!/bin/sh
-# Spielt die Web-Oberfläche von Pi DB Studio in Container 104 (dbstudio-web, 192.168.178.215) ein.
+# Spielt die Web-Oberfläche von Visual Death DB Studio in Container 104 (dbstudio-web, 192.168.178.215) ein.
 # Erstes Mal: legt Benutzer, venv, Zertifikat, Geheimnis-Datei und Admin-Benutzer an.
 # Das Admin-Passwort wird nur im Schlüsselbund des PCs abgelegt (Dienst „db-studio“, Eintrag „web:admin@192.168.178.215“).
 set -eu
@@ -32,7 +32,7 @@ chmod -R a+rX /opt/dbstudio-web/app
 # Zertifikat (selbstsigniert, EC, 10 Jahre)
 if [ ! -f /etc/dbstudio-web/zert.pem ]; then
   openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -days 3650 \
-    -subj "/CN=Pi DB Studio" -addext "subjectAltName=IP:$IP,DNS:dbstudio-web" \
+    -subj "/CN=Visual Death DB Studio" -addext "subjectAltName=IP:$IP,DNS:dbstudio-web" \
     -keyout /etc/dbstudio-web/schluessel.pem -out /etc/dbstudio-web/zert.pem 2>/dev/null
 fi
 chown root:dbstudio /etc/dbstudio-web/schluessel.pem /etc/dbstudio-web/zert.pem

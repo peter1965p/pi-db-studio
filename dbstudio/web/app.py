@@ -1,4 +1,4 @@
-"""Pi DB Studio – Web-Oberfläche (FastAPI). Nutzt den Kern der Desktop-App: Treiber, Metadaten, Schutzregeln,
+"""Visual Death DB Studio – Web-Oberfläche (FastAPI). Nutzt den Kern der Desktop-App: Treiber, Metadaten, Schutzregeln,
 Import/Export, KI, ER-Modell/DDL und EF-Core – hier liegt nur die HTTP-Schicht mit Anmeldung und Sitzungen."""
 
 from __future__ import annotations
@@ -157,7 +157,7 @@ def erstelle_app(speicher: Speicher | None = None, cookie_secure: bool = True) -
     os.environ.setdefault("DB_STUDIO_CONFIG", str(sp.ordner / "kern"))
     ki.api_schluessel = sp.api_schluessel  # KI-Schlüssel kommt verschlüsselt aus dem Speicher, nicht aus dem Keyring
 
-    app = FastAPI(title="Pi DB Studio", version=__version__, docs_url=None, redoc_url=None, openapi_url=None)
+    app = FastAPI(title="Visual Death DB Studio", version=__version__, docs_url=None, redoc_url=None, openapi_url=None)
     sitzungen: dict[str, Sitzung] = {}
     versuche: dict[str, deque] = defaultdict(deque)
     sperre = threading.Lock()

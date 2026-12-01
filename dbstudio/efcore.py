@@ -123,7 +123,7 @@ def multiplizitaet(m: erm.Modell, f: erm.Fremdschluessel) -> tuple[str, str]:
 def dbcontext(m: erm.Modell, namespace: str = "Daten", context: str = "AppDbContext") -> str:
     """C#-Quelltext: Entitätsklassen + DbContext mit Fluent-API (Tabellen, Schlüssel, Beziehungen)."""
     nav = navigationen(m)
-    z: list[str] = ["// Erzeugt von Pi DB Studio – EF Core (Nullable Reference Types an)",
+    z: list[str] = ["// Erzeugt von Visual Death DB Studio – EF Core (Nullable Reference Types an)",
                     "using Microsoft.EntityFrameworkCore;", "", f"namespace {namespace};", ""]
     for n, t in m.tabellen.items():
         k = klassenname(n)

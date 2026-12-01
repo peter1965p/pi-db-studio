@@ -59,7 +59,7 @@ def schema_kontext(t: Treiber, schema: str, max_tabellen: int = 80, beispielzeil
     return "\n".join(zeilen)
 
 
-SYSTEM = ("Du bist der SQL-Assistent im Pi DB Studio. Antworte auf Deutsch, knapp und fachlich. "
+SYSTEM = ("Du bist der SQL-Assistent im Visual Death DB Studio. Antworte auf Deutsch, knapp und fachlich. "
           "Schreibe SQL im Dialekt der genannten Datenbank und nur gegen Tabellen und Spalten aus dem Schema. "
           "Wenn du SQL lieferst, dann genau einen Block ```sql … ```. Erfinde keine Spalten; fehlt etwas, sag es.")
 
