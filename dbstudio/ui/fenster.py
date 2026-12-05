@@ -8,6 +8,7 @@ from PySide6.QtWidgets import (QApplication, QButtonGroup, QFrame, QHBoxLayout, 
                                QStackedWidget, QVBoxLayout, QWidget)
 
 from .. import __version__, treiber, verbindungen
+from . import update_ui
 from . import arbeiter, theme
 from .bausteine import label, meldung, rueckfrage
 from .seite_austausch import AustauschSeite
@@ -116,7 +117,11 @@ class Hauptfenster(QMainWindow):
         self.k_thema.setObjectName("themaKnopf")
         self.k_thema.clicked.connect(self._thema_wechseln)
         v.addWidget(self.k_thema)
-        v.addWidget(label(f"Version {__version__}", "sidebarUnter"))
+        k_version = QPushButton(f"⟳  Version {__version__}")
+        k_version.setObjectName("themaKnopf")
+        k_version.setToolTip("Nach Updates suchen")
+        k_version.clicked.connect(lambda: update_ui.suchen(self, laut=True))
+        v.addWidget(k_version)
         self._thema_knopf()
         return s
 

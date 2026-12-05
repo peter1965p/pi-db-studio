@@ -192,6 +192,12 @@ Filter `spalte=op.wert` mit `eq, neq, gt, gte, lt, lte, like, is.null`; dazu `se
 
 ---
 
+## Updates
+
+Beim Start sucht Visual Death DB Studio bei GitHub nach einer neueren Version; eingespielt wird erst nach deiner Zustimmung. Von Hand: „⟳ Version“ in der Seitenleiste. AppImage, Linux-Archiv, Windows-Installation und Git-Ordner aktualisieren sich selbst, die portable Windows-Fassung öffnet die Release-Seite.
+
+---
+
 ## Tests
 
 ```bash

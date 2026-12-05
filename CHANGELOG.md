@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.0 – 2026-12-05
+
+- **Selbst-Update:** sucht beim Start (und per Knopf „⟳ Version“) nach einem neuen Release und spielt es nach Zustimmung
+  ein: Git-Ordner, AppImage, Linux-Archiv und Windows-Installation. Die portable Windows-Fassung öffnet die Release-Seite.
+
 ## 0.6.1 – 2026-12-01
 
 - Der neue Name wurde in der Seitenleiste abgeschnitten: jetzt zweizeilig. Neue Bilder in der Anleitung.

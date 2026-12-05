@@ -71,7 +71,14 @@ def main() -> int:
     if args.verbindung:
         from PySide6.QtCore import QTimer
         QTimer.singleShot(0, lambda: fenster.oeffne_von_aussen(args.verbindung, args.tabelle))
-    return app.exec()
+    from PySide6.QtCore import QTimer
+    from .ui import update_ui
+    QTimer.singleShot(5000, lambda: update_ui.suchen(fenster))
+    code = app.exec()
+    if getattr(fenster, "neustart", None):  # nach dem Update mit dem neuen Stand neu starten
+        from . import update
+        update.neu_starten(fenster.neustart)
+    return code
 
 
 if __name__ == "__main__":
