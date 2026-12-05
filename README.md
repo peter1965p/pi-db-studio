@@ -8,7 +8,7 @@
 
 PostgreSQL · MySQL/MariaDB · SQL Server · SQLite · DuckDB · Microsoft Access (Import)
 
-[![Release](https://img.shields.io/github/v/release/peter1965p/pi-db-studio?color=f5a623&label=Release)](https://github.com/peter1965p/pi-db-studio/releases/latest)
+[![Release](https://img.shields.io/github/v/release/peter1965p/visual-death-db-studio?color=f5a623&label=Release)](https://github.com/peter1965p/visual-death-db-studio/releases/latest)
 ![Linux](https://img.shields.io/badge/Linux-AppImage%20%C2%B7%20tar.gz-4c8dff)
 ![Windows](https://img.shields.io/badge/Windows-Setup%20%C2%B7%20portabel-4c8dff)
 ![Python](https://img.shields.io/badge/Python-3.12%2B-f5a623)
@@ -30,25 +30,25 @@ PostgreSQL · MySQL/MariaDB · SQL Server · SQLite · DuckDB · Microsoft Acces
 <img src="docs/img/tux.svg" alt="Tux, der Linux-Pinguin" height="88"><br>
 <b>Linux</b><br>
 <sub>Ubuntu · Debian · Fedora · Arch · openSUSE · Mint …</sub><br><br>
-<a href="https://github.com/peter1965p/pi-db-studio/releases/latest/download/VisualDeathDBStudio-Linux-x86_64.AppImage"><img src="https://img.shields.io/badge/AppImage-herunterladen-f5a623?style=for-the-badge" alt="AppImage herunterladen"></a>
+<a href="https://github.com/peter1965p/visual-death-db-studio/releases/latest/download/VisualDeathDBStudio-Linux-x86_64.AppImage"><img src="https://img.shields.io/badge/AppImage-herunterladen-f5a623?style=for-the-badge" alt="AppImage herunterladen"></a>
 </td>
 <td align="center" width="260">
 <img src="docs/img/fenster.svg" alt="Fenster mit Gardinen" height="88"><br>
 <b>Windows</b><br>
 <sub>Windows 10 und 11</sub><br><br>
-<a href="https://github.com/peter1965p/pi-db-studio/releases/latest/download/VisualDeathDBStudio-Windows-Setup.exe"><img src="https://img.shields.io/badge/Setup.exe-herunterladen-4c8dff?style=for-the-badge" alt="Setup.exe herunterladen"></a>
+<a href="https://github.com/peter1965p/visual-death-db-studio/releases/latest/download/VisualDeathDBStudio-Windows-Setup.exe"><img src="https://img.shields.io/badge/Setup.exe-herunterladen-4c8dff?style=for-the-badge" alt="Setup.exe herunterladen"></a>
 </td>
 </tr>
 </table>
 
-Python muss nicht installiert sein. Alle Dateien jeder Version: **[Releases](https://github.com/peter1965p/pi-db-studio/releases)**.
+Python muss nicht installiert sein. Alle Dateien jeder Version: **[Releases](https://github.com/peter1965p/visual-death-db-studio/releases)**.
 
 | System | Datei | So geht's |
 |---|---|---|
-| **Windows 10/11** | [`VisualDeathDBStudio-Windows-Setup.exe`](https://github.com/peter1965p/pi-db-studio/releases/latest/download/VisualDeathDBStudio-Windows-Setup.exe) | Installer mit Startmenü-Eintrag, auf Wunsch ohne Admin-Rechte |
-| Windows portabel | [`VisualDeathDBStudio-Windows-x64-portabel.zip`](https://github.com/peter1965p/pi-db-studio/releases/latest/download/VisualDeathDBStudio-Windows-x64-portabel.zip) | entpacken, `VisualDeathDBStudio.exe` starten – z. B. vom USB-Stick |
-| **Linux** (Ubuntu, Debian, Fedora, Arch, openSUSE, Mint …) | [`VisualDeathDBStudio-Linux-x86_64.AppImage`](https://github.com/peter1965p/pi-db-studio/releases/latest/download/VisualDeathDBStudio-Linux-x86_64.AppImage) | `chmod +x VisualDeathDBStudio-*.AppImage && ./VisualDeathDBStudio-*.AppImage` |
-| Linux zum Entpacken | [`VisualDeathDBStudio-Linux-x86_64.tar.gz`](https://github.com/peter1965p/pi-db-studio/releases/latest/download/VisualDeathDBStudio-Linux-x86_64.tar.gz) | entpacken, `VisualDeathDBStudio/VisualDeathDBStudio` starten |
+| **Windows 10/11** | [`VisualDeathDBStudio-Windows-Setup.exe`](https://github.com/peter1965p/visual-death-db-studio/releases/latest/download/VisualDeathDBStudio-Windows-Setup.exe) | Installer mit Startmenü-Eintrag, auf Wunsch ohne Admin-Rechte |
+| Windows portabel | [`VisualDeathDBStudio-Windows-x64-portabel.zip`](https://github.com/peter1965p/visual-death-db-studio/releases/latest/download/VisualDeathDBStudio-Windows-x64-portabel.zip) | entpacken, `VisualDeathDBStudio.exe` starten – z. B. vom USB-Stick |
+| **Linux** (Ubuntu, Debian, Fedora, Arch, openSUSE, Mint …) | [`VisualDeathDBStudio-Linux-x86_64.AppImage`](https://github.com/peter1965p/visual-death-db-studio/releases/latest/download/VisualDeathDBStudio-Linux-x86_64.AppImage) | `chmod +x VisualDeathDBStudio-*.AppImage && ./VisualDeathDBStudio-*.AppImage` |
+| Linux zum Entpacken | [`VisualDeathDBStudio-Linux-x86_64.tar.gz`](https://github.com/peter1965p/visual-death-db-studio/releases/latest/download/VisualDeathDBStudio-Linux-x86_64.tar.gz) | entpacken, `VisualDeathDBStudio/VisualDeathDBStudio` starten |
 
 Prüfsummen liegen als `SHA256SUMS-*.txt` daneben. Jedes Paket wird beim Bauen automatisch mit einem Selbsttest gestartet (Treiber, Oberfläche, Vorlagen) – erst dann kommt es ins Release.
 
@@ -143,8 +143,8 @@ An die KI geht standardmäßig **nur das Schema** (Tabellen, Spalten, Typen) bzw
 ## Aus dem Quellcode
 
 ```bash
-git clone https://github.com/peter1965p/pi-db-studio.git
-cd pi-db-studio
+git clone https://github.com/peter1965p/visual-death-db-studio.git
+cd visual-death-db-studio
 python3 -m venv venv && venv/bin/pip install -r requirements.txt
 venv/bin/python -m dbstudio
 ```
@@ -165,8 +165,21 @@ Dieselben Funktionen im Browser, für den eigenen Server – mit Anmeldung, HTTP
 
 ```bash
 venv/bin/pip install -r requirements-web.txt
-DBSTUDIO_SCHLUESSEL=$(venv/bin/python -m dbstudio.web schluessel) DBSTUDIO_WEB_DATEN=/tmp/dbweb \
-  sh -c 'echo "ein-langes-passwort" | venv/bin/python -m dbstudio.web benutzer admin; DBSTUDIO_PORT=8443 venv/bin/python -m dbstudio.web'
+
+# dauerhaftes Datenverzeichnis, nur für dich lesbar
+export DBSTUDIO_WEB_DATEN="$HOME/.local/share/dbstudio-web"
+install -d -m 700 "$DBSTUDIO_WEB_DATEN"
+
+# Schlüssel einmal erzeugen und aufbewahren (Dateirechte 600)
+[ -f "$DBSTUDIO_WEB_DATEN/schluessel" ] || (umask 077; venv/bin/python -m dbstudio.web schluessel > "$DBSTUDIO_WEB_DATEN/schluessel")
+export DBSTUDIO_SCHLUESSEL="$(cat "$DBSTUDIO_WEB_DATEN/schluessel")"
+
+# Kennwort abfragen: es steht weder in der Befehlszeile noch im Verlauf
+read -rsp 'Kennwort für admin: ' PW; echo
+printf '%s\n' "$PW" | venv/bin/python -m dbstudio.web benutzer admin; unset PW
+
+# für HTTPS zusätzlich DBSTUDIO_ZERTIFIKAT und DBSTUDIO_ZERT_SCHLUESSEL setzen
+DBSTUDIO_PORT=8443 venv/bin/python -m dbstudio.web
 ```
 
 REST: Unter „API & Rechte“ API-Schlüssel anlegen – je Schlüssel Verbindung, Tabelle, Rolle (Leser/Schreiber/Admin), gesperrte Spalten, Zeilenfilter, Rate-Limit; Schlüssel nur als Hash gespeichert.
